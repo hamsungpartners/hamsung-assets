@@ -233,7 +233,8 @@ html.ready #hsHome .ask{opacity:1;transform:none}
 #hsHome .track{flex-direction:column;transform:none!important;padding:0 32px}
 #hsHome .step{width:auto}
 #hsHome .bar{display:none}
-#hsHome .lock-mark{width:96px;height:117px}
+#hsHome .lock{gap:14px}
+#hsHome .lock-mark{width:53px;height:65px}/* 261130 대표 피드백: 모바일 로고 = 오른쪽 상호명 · 영어 상호명 묶음 높이(65px · 32px+1.2 줄 + 6 + 20.8) */
 #hsHome .lock-word b{font-size:32px}}
 @media (prefers-reduced-motion:reduce){#hsHome .intro,#hsHome .flyer,#hsHome .search{display:none!important}
 html.pre #hsHome .nav{transform:none}
@@ -941,7 +942,7 @@ function intro(){
   var fmk=$('#flyMark'),fwr=$('#flyWord'),dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,Hh=innerHeight;cv.width=W*dpr;cv.height=Hh*dpr;
   var MW=132,MH=161,s=MW/VOX.W,mx=Math.round((W-MW)/2),my=Math.round((Hh-MH)/2-44);
   fmk.style.transform='translate('+mx+'px,'+my+'px)';
-  var lmr0=$('#lockMark').getBoundingClientRect(),lwr0=$('#lockWord').getBoundingClientRect(),GAP=lwr0.left-lmr0.right,DY=lwr0.top-lmr0.top;
+  var lmr0=$('#lockMark').getBoundingClientRect(),lwr0=$('#lockWord').getBoundingClientRect(),GAP=lwr0.left-lmr0.right,FS=parseFloat(getComputedStyle($('#lockWord b')).fontSize)||44,KW=FS/44,DY=(MH-lwr0.height/KW)/2;/* 261130: 로고와 글자 크기 비율이 모바일에서 달라 글자 줌을 따로(KW) · 인트로 글자는 큰 로고 가운데 높이 */
   var spx=Array.prototype.slice.call(fwr.children),w0=0;spx.slice(0,5).forEach(function(e){w0+=e.offsetWidth});var w1=$('#lockWord b').offsetWidth;
   var gx=mx,gy=my,gx0=Math.round(W/2-(MW+GAP+w0)/2),gx1=Math.round(W/2-(MW+GAP+w1)/2);
   fwr.style.transform='translate('+(gx0+MW+GAP)+'px,'+(gy+DY)+'px)';
@@ -981,7 +982,7 @@ function intro(){
     if(V==='A'){burstAt=performance.now()-t0;BX=gx-mx;BY=gy-my;var cy0=my+MH/2;cells.forEach(function(k){k.vx=260+Math.random()*1000;k.vy=(k.y-cy0)*2.2+(Math.random()-.5)*260;k.big=2.2+Math.random()*6.5;k.rot=(Math.random()-.5)*1.4})}
     var lm=$('#lockMark').getBoundingClientRect(),lw=$('#lockWord').getBoundingClientRect(),r1=fmk.getBoundingClientRect(),r2=fwr.getBoundingClientRect();
     fmk.style.transition='transform 1s cubic-bezier(.16,1,.3,1)';fwr.style.transition='transform 1s cubic-bezier(.16,1,.3,1)';
-    var k=lm.width/MW;fmk.style.transform='translate('+lm.left+'px,'+lm.top+'px) scale('+k+')';fwr.style.transform='translate('+lw.left+'px,'+lw.top+'px) scale('+k+')';
+    var k=lm.width/MW;fmk.style.transform='translate('+lm.left+'px,'+lm.top+'px) scale('+k+')';fwr.style.transform='translate('+lw.left+'px,'+lw.top+'px) scale('+KW+')';
     at(160,function(){ov.classList.add('out');H.classList.remove('noscroll');H.classList.add('ready')});
     at(1040,function(){ended=true;H.classList.remove('pre');$$('.flyer,.search').forEach(function(e){e.remove()});setTimeout(function(){ov.remove()},400);after()})
   }
@@ -1003,7 +1004,8 @@ function thread(){var svg=$('#threadsvg');if(!svg)return;var path=svg.querySelec
     var wl=Math.max(32,(W-1200)/2+32),ML=Math.max(14,Math.round(wl*.45)),MR=W-ML,nx=tl.l+35,R=110,cx=ct.l+ct.w/2,P;
     if(mob){/* 모바일: 글 옆 여백(왼쪽 · 오른쪽 끝)으로만 내려가고, 구간 사이 빈 위쪽 여백에서만 가로질러 글을 가리지 않음 */
       ML=12;MR=W-12;R=56;var sv=abs($('#services')),pp=abs($('#principles')),fq=abs($('#faq'));
-      P=[[lm.l+16,lm.b-8],[lm.l+16,lm.b+16],[ML,lm.b+16],[ML,nt.t+50],[W*.5,nt.t+50,'h'],[MR,nt.t+50],[MR,sv.t+72],[ML,sv.t+72],[ML,pr.t+72],[MR,pr.t+72],[MR,pp.t+72],[ML,pp.t+72],[ML,fq.t+72],[MR,fq.t+72],[MR,ct.b+40],[cx,ct.b+40],[cx,ct.b+2]];
+      var sx=lm.l+Math.round(lm.w*.167),sy=lm.b-Math.max(4,Math.round(lm.h*.068));/* 261130: 작아진 모바일 로고 왼쪽 다리 안에서 실이 시작(96px 때 +16 · -8과 같은 비율) */
+      P=[[sx,sy],[sx,lm.b+16],[ML,lm.b+16],[ML,nt.t+50],[W*.5,nt.t+50,'h'],[MR,nt.t+50],[MR,sv.t+72],[ML,sv.t+72],[ML,pr.t+72],[MR,pr.t+72],[MR,pp.t+72],[ML,pp.t+72],[ML,fq.t+72],[MR,fq.t+72],[MR,ct.b+40],[cx,ct.b+40],[cx,ct.b+2]];
     }else P=[[lm.l+16,lm.b-8],[lm.l+16,lm.b+16],[ML,lm.b+16],[ML,nt.b-72],[W*.5,nt.b-72,'h'],[MR,nt.b-72],[MR,bt.t+30],[ML,bt.b-30],[ML,pr.t+66],[nx,pr.t+66],[nx,tl.b+66],[MR,tl.b+66],[MR,ct.t-70,'v'],[MR,ct.b+44],[cx,ct.b+44],[cx,ct.b+2]];
     var d='M'+P[0][0]+' '+P[0][1],r0=mob?16:24;
     for(var i=1;i<P.length-1;i++){var a0=P[i-1],a1=P[i],a2=P[i+1];
