@@ -859,6 +859,35 @@ html.dk{--sale:#FF6B70;--sale-soft:#3A1416;--gift:#FFD27A;--gift-bg:#2A2210;--gi
 .sr-d{margin-left:8px;color:#929294;font-weight:400}
 .sep{display:inline-block;width:1px;height:11px;background:currentColor;opacity:.35;margin:0 10px;vertical-align:middle}
 </style>
+<style>
+/* 261130 전기부 s73 · 대표 지시 261130 15:59 — 단가표는 보는 표(누르는 칸처럼 보이지 않게) · 견적은 3분 견적으로 */
+#price .ptab{cursor:default}
+#price .tiers{gap:0;margin-top:10px;border-top:1px dashed var(--line)}
+#price .tiers div{background:none;border-radius:0;padding:12px 18px 2px;border-left:1px solid var(--line)}
+#price .tiers div:first-child{border-left:0;padding-left:0}
+#price .tiers .best{background:none;box-shadow:none}
+.pguide{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.pguide svg{flex:none;margin-top:3px;color:var(--ink-3)}
+.pguide a{color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.pcta{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:28px;padding:24px 28px;border-radius:var(--r-l);background:var(--bg);border:1px solid var(--line)}
+.pcta-t b{display:block;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.pcta-t span{display:block;margin-top:4px;font-size:14.5px;color:var(--ink-2);line-height:1.55}
+.pcta .btn{flex:none}
+.pcta .btn svg{margin-left:2px}
+section.blk.blog-way{padding-top:0}
+@media (max-width:720px){
+  #price .tiers{border-top:0;margin-top:6px}
+  #price .tiers div{border-left:0;padding:9px 0;border-top:1px dashed var(--line)}
+  #price .tiers div:first-child{padding-left:0}
+  #price .tiers div{justify-content:flex-start}
+  #price .tiers div b{margin-left:auto}
+  #price .tiers div small{margin-left:3px}
+  #price .pgroup h3{flex-direction:column;gap:2px}
+  .pcta{flex-direction:column;align-items:stretch;padding:20px}
+  .pcta-t b{font-size:17px}
+  .pcta .btn{width:100%}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -894,7 +923,7 @@ html.dk{--sale:#FF6B70;--sale-soft:#3A1416;--gift:#FFD27A;--gift-bg:#2A2210;--gi
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="함성파트너스 처음으로"><svg aria-hidden="true"><use href="#logo"/></svg>함성파트너스<small>통합제안서</small></a>
+    <a class="brand" href="https://hamsungpartners.com/" aria-label="함성파트너스 홈페이지로 가기"><svg aria-hidden="true"><use href="#logo"/></svg>함성파트너스<small>통합제안서</small></a>
     <nav aria-label="제안서 목차"><a href="#cases">고객 사례</a><a href="#map">채널 지도</a><a href="#price">가격표</a><a href="#flow">3분 견적</a><a href="#faq">질문</a></nav>
     <button class="theme-btn" id="themeBtn" type="button"></button>
     <a class="btn btn-pri sm" href="https://pf.kakao.com/_QnyMX/chat" target="_blank" rel="noopener">1:1 상담 신청</a>
@@ -951,6 +980,20 @@ html.dk{--sale:#FF6B70;--sale-soft:#3A1416;--gift:#FFD27A;--gift-bg:#2A2210;--gi
   </div>
 </section>
 
+<section class="blk blog-way" id="blog-way">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">함성 블로그</span>
+      <h2><span>글 수보다,</span><span>한 편이 답하게 씁니다.</span></h2>
+    </div>
+    <div class="why">
+      <div><h3>질문 하나에 첫 문단으로 답합니다</h3><p class="detail">손님이 실제로 묻는 말을 주제로 정합니다.</p></div>
+      <div><h3>가게에서 겪은 장면과 실물 사진</h3><p class="detail">사람마다 먼저 보이는 글이 달라지는 지금, 그 가게만 쓸 수 있는 내용을 넣습니다.</p></div>
+      <div><h3>AI가 돕고 사람이 책임집니다</h3><p class="detail">사실 확인과 게시, 매달 보고는 사람이 맡고 AI 이미지는 표시합니다.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="band-sec">
   <div class="wrap">
     <div class="band">
@@ -978,6 +1021,7 @@ html.dk{--sale:#FF6B70;--sale-soft:#3A1416;--gift:#FFD27A;--gift-bg:#2A2210;--gi
       <span class="tag">정찰제 가격표</span>
       <h2><span>가격을 먼저 공개합니다.</span><span>세팅비는 받지 않습니다.</span></h2>
       <p class="detail">모든 금액은 공급가이며 부가세는 별도입니다</p>
+      <p class="pguide"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5M10 6.2v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>가격을 확인하는 표입니다. 골라서 금액을 계산하는 건 바로 아래 <a href="#flow">3분 견적</a>에서 할 수 있어요.</span></p>
     </div>
     <div class="ptab">
       <div class="pgroup wide">
@@ -1012,9 +1056,13 @@ html.dk{--sale:#FF6B70;--sale-soft:#3A1416;--gift:#FFD27A;--gift-bg:#2A2210;--gi
       <span class="gift-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>
       <div><h3>웰컴 기프트 <span class="gift-tag">처음 함께하는 대표님께</span></h3>
         <p>3분 견적의 약정 단계에서 직접 체크하면 첫 약정 기간 운영비를 <b>10% 더</b> 할인해 드립니다.<br>예를 들어 블로그 월 4편을 6개월 약정하면 매달 <s>200,000원</s> <b>160,000원</b> (부가세 별도)</p></div>
-      <a class="btn btn-pri" href="#flow">웰컴 기프트 받고 견적 보기</a>
+      <a class="btn btn-sub" href="#flow">웰컴 기프트 받고 견적 보기</a>
     </div>
     <div class="pnote"><span>약정 할인 <b>3개월 5%, 6개월 10%</b></span><span>웰컴 기프트 <b>10% 추가</b> (첫 계약 때 한 번)</span><span>비즈광고는 <b>실비</b></span><span>최종 견적은 상담에서 정합니다</span></div>
+    <div class="pcta">
+      <div class="pcta-t"><b>가격을 확인하셨다면, 내 조합으로 계산해 보세요</b><span>업종과 채널을 고르면 약정 할인까지 넣은 금액이 바로 나옵니다.</span></div>
+      <a class="btn btn-pri" href="#flow">3분 견적으로 내 견적 보기<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 4v11M5.5 10.5L10 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
   </div>
 </section>
 
